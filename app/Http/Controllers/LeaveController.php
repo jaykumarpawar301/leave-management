@@ -60,19 +60,18 @@ class LeaveController extends Controller
         ]);
     }
 
-    // 📥 MY LEAVES (Employee)
+    
     public function myLeaves()
 {
     return \App\Models\Leave::where('user_id', auth()->id())->get();
 }
 
-    // 👑 ALL LEAVES (Admin)
     public function allLeaves()
     {
         return Leave::with('user')->latest()->get();
     }
 
-    // 🔄 UPDATE STATUS (Admin)
+   
     public function updateStatus(Request $request, $id)
     {
         $request->validate([
@@ -82,7 +81,6 @@ class LeaveController extends Controller
 
         $leave = Leave::findOrFail($id);
 
-        // 🚨 Only pending can be updated
         if ($leave->status !== 'pending') {
             return response()->json([
                 'status' => false,

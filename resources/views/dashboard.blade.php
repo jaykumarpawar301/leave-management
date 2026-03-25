@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard</title>
 
-    <!-- CSRF -->
+  
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <!-- Bootstrap -->
+  
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
@@ -17,7 +17,7 @@
 
 <div class="container mt-4">
 
-    <!-- HEADER -->
+  
     <div class="d-flex justify-content-between">
         <h3>Welcome {{ auth()->user()->name }}</h3>
         <button onclick="logout()" class="btn btn-danger">Logout</button>
@@ -25,12 +25,10 @@
 
     <hr>
 
-    <!-- APPLY LEAVE BUTTON -->
     <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#leaveModal">
         Apply Leave
     </button>
 
-    <!-- LEAVE TABLE -->
     <h5>My Leaves</h5>
     <table class="table table-bordered" id="myLeaveTable">
         <thead>
@@ -47,7 +45,7 @@
 
 </div>
 
-<!-- MODAL -->
+
 <div class="modal fade" id="leaveModal">
     <div class="modal-dialog">
         <div class="modal-content p-3">
@@ -70,13 +68,13 @@
     </div>
 </div>
 
-<!-- JS -->
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
 
-// 🔓 LOGOUT
+
 function logout(){
     $.ajax({
         url: "/logout",
@@ -92,7 +90,7 @@ function logout(){
     });
 }
 
-// 📥 LOAD LEAVES
+
 function loadMyLeaves(){
     $.get('/leave/my', function(data){
          console.log(data); 
@@ -121,7 +119,7 @@ function loadMyLeaves(){
     });
 }
 
-// 📝 APPLY LEAVE
+
 
 function applyLeave(){
     $.ajax({

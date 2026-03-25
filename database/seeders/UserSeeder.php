@@ -13,7 +13,6 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-         // 👑 Admin
     User::create([
         'name' => 'Admin',
         'email' => 'admin@gmail.com',

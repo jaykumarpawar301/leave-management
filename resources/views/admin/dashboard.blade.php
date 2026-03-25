@@ -14,15 +14,15 @@
 
 <div class="container mt-4">
 
-    <!-- HEADER -->
+   
     <div class="d-flex justify-content-between">
-        <h3>👑 Admin Dashboard</h3>
+        <h3>Admin Dashboard</h3>
         <button onclick="logout()" class="btn btn-danger">Logout</button>
     </div>
 
     <hr>
 
-    <!-- LEAVE TABLE -->
+    
     <h5>All Leave Requests</h5>
 
     <table class="table table-bordered" id="leaveTable">
@@ -48,7 +48,7 @@
 
 <script>
 
-// 🔓 LOGOUT
+
 function logout(){
     $.ajax({
         url: "/logout",
@@ -64,7 +64,7 @@ function logout(){
     });
 }
 
-// 📥 LOAD ALL LEAVES
+
 function loadLeaves(){
     $.get('/leave/all', function(data){
         let rows = '';
@@ -104,7 +104,7 @@ function loadLeaves(){
     });
 }
 
-// 🔄 UPDATE STATUS
+
 function updateStatus(id, status){
     let remark = prompt("Enter remark");
 
@@ -123,7 +123,7 @@ function updateStatus(id, status){
     });
 }
 
-// 🚀 LOAD DATA
+
 loadLeaves();
 
 </script>

@@ -10,7 +10,7 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// Auth
+
 Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', function () {
@@ -26,7 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/leave/apply', [LeaveController::class, 'applyLeave']);
 });
 
-// 👑 Admin
+
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/dashboard', function () {
         return view('admin.dashboard');
