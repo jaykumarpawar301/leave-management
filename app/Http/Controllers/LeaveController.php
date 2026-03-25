@@ -14,7 +14,6 @@ class LeaveController extends Controller
         return 'LV-' . date('Ymd') . '-' . rand(1000,9999);
     }
 
-    // 📝 APPLY LEAVE (Employee)
     public function applyLeave(Request $request)
     {
         $request->validate([
@@ -24,7 +23,6 @@ class LeaveController extends Controller
             'reason' => 'required'
         ]);
 
-        // 🚨 Overlapping Check
         $exists = Leave::where('user_id', Auth::id())
             ->where(function ($query) use ($request) {
                 $query->whereBetween('start_date', [$request->start_date, $request->end_date])
@@ -43,7 +41,6 @@ class LeaveController extends Controller
             ]);
         }
 
-        // ✅ Create Leave
         Leave::create([
             'leave_no' => $this->generateLeaveNo(),
             'user_id' => Auth::id(),
