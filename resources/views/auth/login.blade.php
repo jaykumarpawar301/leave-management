@@ -28,6 +28,9 @@
                 <input type="password" id="password" class="form-control mb-2" placeholder="Password">
 
                 <button onclick="login()" class="btn btn-primary w-100">Login</button>
+                <div class="text-center mt-3">
+                <a href="/register" class="btn btn-secondary w-100">Register</a>
+                </div>
 
             </div>
         </div>
